@@ -2,6 +2,12 @@
 
 Run DepthPro2-S on a Qualcomm NPU to estimate depth from a single photo or a batch of photos. Based on [Apple DepthPro2-S](https://huggingface.co/apple/DepthPro2-S).
 
+**Demo recording**
+
+https://github.com/user-attachments/assets/f1ca2069-61e7-4288-b931-606f9d780ee5
+
+On-device walkthrough on QCS8550 (10 seconds). Runs monocular depth estimation across all five built-in sample photos (Cattle, Street, Cactus, Goat, and Bicycle).
+
 ## 1. Install
 
 ### Prepare the device
