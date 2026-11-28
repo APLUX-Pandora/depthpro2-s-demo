@@ -1,0 +1,35 @@
+DepthPro2-S Demo
+
+Qualcomm QNN runtime
+  See sdk/lib/qnn248/LICENSE.pdf and sdk/lib/qnn248/QNN_NOTICE.txt for the runtime terms and notices.
+
+OpenSSL
+  Statically linked into the native SDK. See LICENSES/OpenSSL-copyright.txt and LICENSES/Apache-2.0.txt.
+
+JSON for Modern C++
+  Used in the native SDK. See LICENSES/nlohmann-json-copyright.txt.
+
+Pandora Runtime and QNN Runtime integration
+  Copyright and license information shipped with the Runtime wheel and maintained with the runtime components. See LICENSES/Apache-2.0.txt.
+
+Aidlux LMS
+  Installed separately on the device.
+
+Sample photos (examples/assets/)
+  All five bundled sample photos are resized with EXIF preserved and dedicated to the public domain under CC0 1.0 Universal. See LICENSES/CC0-1.0.txt.
+
+  - examples/assets/street.jpg (2048 x 1536):
+    Derived from "Frœschwiller Rue Principale Perspective 2.jpg" by Torsade de Pointes via Wikimedia Commons
+    (https://commons.wikimedia.org/wiki/File:Fr%C5%93schwiller_Rue_Principale_Perspective_2.jpg).
+  - examples/assets/cattle.jpg (2048 x 1536):
+    Derived from "Highland-cattle-2.jpg" by MartinThoma via Wikimedia Commons
+    (https://commons.wikimedia.org/wiki/File:Highland-cattle-2.jpg).
+  - examples/assets/cactus.jpg (2048 x 1536):
+    Derived from "Closeup of spiky Cactus against backdrop of trees and blue sky.jpg" by Nightgane via Wikimedia Commons
+    (https://commons.wikimedia.org/wiki/File:Closeup_of_spiky_Cactus_against_backdrop_of_trees_and_blue_sky.jpg).
+  - examples/assets/goat.jpg (2048 x 1276):
+    Derived from "Thüringer Waldziege, Bock, Portrait, Warder.jpg" by 5snake5 via Wikimedia Commons
+    (https://commons.wikimedia.org/wiki/File:Th%C3%BCringer_Waldziege%2C_Bock%2C_Portrait%2C_Warder.jpg).
+  - examples/assets/bicycle.jpg (2048 x 1536):
+    Derived from "Bicycle parking lemonjellos.jpg" by Mitchelldirt via Wikimedia Commons
+    (https://commons.wikimedia.org/wiki/File:Bicycle_parking_lemonjellos.jpg).

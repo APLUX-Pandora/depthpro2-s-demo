@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DepthPro2-S</title>
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='pandora-mark.svg') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script defer src="{{ url_for('static', filename='app.js') }}"></script>
+</head>
+<body>
+<div class="shell">
+  <header class="topbar">
+    <h1>DepthPro2-S</h1>
+    <div class="brand">
+      <img class="logo" src="{{ url_for('static', filename='logo.png') }}" alt="APLUX">
+      <span class="divider"></span>
+      <img class="mark" src="{{ url_for('static', filename='pandora-mark.svg') }}" alt="">
+      <span class="name">Pandora</span>
+    </div>
+  </header>
+
+  <main>
+    <div class="session-bar">
+      <span class="session-subtitle">Monocular depth estimation</span>
+      <div class="connection">
+        <span id="indicator" class="dot ready"></span>
+        <span id="connection">Ready</span>
+        <span class="connection-note">On-device NPU</span>
+      </div>
+    </div>
+
+    <div class="workspace">
+      <section class="pane" aria-label="Input photo">
+        <div class="pane-header">
+          <div class="pane-title">
+            <span>Input</span>
+            <strong>Source photo</strong>
+          </div>
+          <button id="single-clear" type="button" class="text-button" disabled>Clear</button>
+        </div>
+        <div class="pane-body">
+          <label id="single-dropzone" class="dropzone" for="single-input">
+            <input id="single-input" type="file" accept="image/jpeg,image/png,image/webp">
+            <span class="dropzone-title">Choose a photo or drag and drop here</span>
+            <span class="dropzone-hint">JPEG, PNG or WebP · up to 16 MB and 16 MP</span>
+          </label>
+          <div class="sample-strip" aria-label="Built-in sample photos">
+            <span class="sample-label">Samples</span>
+            <div class="sample-grid">
+              {% for filename, label in samples %}
+              <button type="button" class="sample-thumb"
+                      data-sample-url="{{ url_for('sample_photo', filename=filename) }}"
+                      data-sample-name="{{ filename }}"
+                      data-sample-label="{{ label }}">
+                <img src="{{ url_for('sample_photo', filename=filename) }}" alt="{{ label }} sample photo">
+                <span>{{ label }}</span>
+              </button>
+              {% endfor %}
+            </div>
+          </div>
+          <div class="preview-stage">
+            <div class="stage-frame">
+              <div id="single-input-placeholder" class="placeholder">
+                <span class="placeholder-icon" aria-hidden="true">IMG</span>
+                <p>No photo selected</p>
+                <span>Upload a photo or pick a sample above to preview it here.</span>
+              </div>
+              <img id="single-preview" alt="Selected source photo" hidden>
+            </div>
+          </div>
+        </div>
+        <div class="pane-footer">
+          <span id="single-file-info">No photo loaded</span>
+          <span>Click Estimate depth to run</span>
+        </div>
+      </section>
+
+      <section class="pane result-pane" aria-label="Depth estimate">
+        <div class="pane-header">
+          <div class="pane-title">
+            <span>Output</span>
+            <strong id="single-output-title">Estimated depth</strong>
+          </div>
+          <span class="output-tag">DEPTH MAP</span>
+        </div>
+        <div class="pane-body">
+          <div class="preview-stage">
+            <div class="stage-frame">
+              <div id="single-output-placeholder" class="placeholder">
+                <span class="placeholder-icon" aria-hidden="true">3D</span>
+                <p>Depth map will appear here</p>
+                <span>Yellow indicates closer surfaces; dark blue indicates farther surfaces.</span>
+              </div>
+              <img id="single-depth-img" alt="Estimated depth map" hidden>
+            </div>
+            <div id="single-legend" class="legend" hidden>
+              <div class="ramp" aria-hidden="true"></div>
+              <div class="range">
+                <span id="single-far">Far</span>
+                <span id="single-near">Near</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="pane-footer">
+          <span id="single-output-info">Ready when you are</span>
+          <span id="single-mode-info">—</span>
+        </div>
+      </section>
+    </div>
+
+    <div class="action-row">
+      <div id="status" role="status" aria-live="polite">Select a photo or pick a sample, then click Estimate depth.</div>
+      <div class="buttons">
+        <button id="run-btn" type="button" class="button primary" disabled>
+          <span>Estimate depth</span>
+          <span aria-hidden="true">↗</span>
+        </button>
+      </div>
+    </div>
+
+    <div id="progress" class="progress" aria-hidden="true"><span></span></div>
+
+    <div id="single-metrics" class="metrics" aria-label="Inference statistics">
+      <div><span>MODEL INFERENCE</span><strong id="m-single-time">—</strong></div>
+      <div><span>END-TO-END</span><strong id="m-single-total">—</strong></div>
+      <div><span>RESOLUTION</span><strong id="m-single-res">—</strong></div>
+      <div><span>MEDIAN DEPTH</span><strong id="m-single-median">—</strong></div>
+      <div class="metric-note">Model inference times QNN execution only.<br>Local on-device NPU execution.</div>
+    </div>
+
+    <footer>JPEG, PNG or WebP · up to 16 MB and 16 megapixels. Built-in samples populate input only; click Estimate depth to run.</footer>
+  </main>
+</div>
+</body>
+</html>
